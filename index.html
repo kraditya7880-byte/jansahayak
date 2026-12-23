@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#155eef">
-<meta name="description" content="JanSahayak helps Lucknow citizens find the right government department and official complaint channels.">
+<meta name="description" content="JanSahayak helps citizens find the right government department and official complaint portals in Uttar Pradesh.">
 <title>JanSahayak - Find the Right Government Help</title>
 
 <style>
@@ -260,14 +260,6 @@ button, input, select { font: inherit; }
   font-size: 14px;
   font-weight: 700;
 }
-.location-bar select {
-  min-width: 210px;
-  padding: 11px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  outline-color: var(--blue);
-  background: white;
-}
 
 /* FILTERS */
 .filters {
@@ -355,25 +347,6 @@ button, input, select { font: inherit; }
   justify-content: space-between;
 }
 .card-link:hover { color: #003eb8; }
-
-.card-extra {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: #f5f8ff;
-  border: 1px solid #e5edff;
-  border-radius: 8px;
-  padding: 10px 11px;
-  margin: 0 0 14px;
-  color: #46566d;
-  font-size: 11px;
-  line-height: 1.55;
-}
-.card-extra strong {
-  color: #18345b;
-  font-size: 11px;
-}
-
 .empty {
   display: none;
   background: white;
@@ -563,7 +536,7 @@ footer a:hover { color: white; }
 <div class="topbar">
   <div class="container">
     <span>🇮🇳 Citizen Information & Government Services Directory</span>
-    <span>Lucknow, Uttar Pradesh</span>
+    <span>Serving Uttar Pradesh</span>
   </div>
 </div>
 
@@ -599,9 +572,9 @@ footer a:hover { color: white; }
     </h1>
 
     <p>
-      Confused about where to complain in Lucknow? JanSahayak helps you
-      find the right local department and its official complaint
-      channel, helpline or government portal.
+      Confused about where to complain? JanSahayak helps you
+      find the right government department and official
+      complaint portal in Uttar Pradesh.
     </p>
 
     <div class="search-box">
@@ -660,18 +633,18 @@ footer a:hover { color: white; }
 
     <div class="section-heading">
       <small>DEPARTMENT DIRECTORY</small>
-      <h2>Find the Right Lucknow Department</h2>
+      <h2>Find the Right Government Department</h2>
       <p>
-        Currently serving Lucknow district only. Choose the department
-        related to your problem to find its official contact or portal.
+        Browse complaint channels across Uttar Pradesh. Each card identifies
+        whether its portal is statewide or limited to a particular region or district.
       </p>
     </div>
 
     <div class="location-bar">
-      <label for="district">📍 Select your district</label>
-      <select id="district" aria-label="Selected district">
-        <option value="Lucknow" selected>Lucknow</option>
-      </select>
+      <label>📍 Directory coverage</label>
+      <strong style="background:#edf3ff;color:var(--blue);padding:11px 18px;border-radius:8px">
+        Uttar Pradesh — Statewide
+      </strong>
     </div>
 
     <div class="filters">
@@ -685,198 +658,145 @@ footer a:hover { color: white; }
     <div class="cards" id="cards">
 
       <article class="card" data-category="municipal"
-        data-search="lucknow nagar nigam lmc garbage kachra safai sanitation street light naali nala drainage dead animal stray dog pothole civic complaint">
+        data-search="nagar nigam municipality garbage drainage sanitation street light roads">
         <div class="card-icon">🏙️</div>
-        <h3>Lucknow Nagar Nigam</h3>
-        <p>Garbage collection, cleanliness, street lights, drains, dead animals, stray animals and other municipal complaints within Lucknow city.</p>
-        <span class="card-tag">MUNICIPAL SERVICES · LUCKNOW</span>
-        <div class="card-extra">
-          <strong>Control room: 1533</strong>
-          <span>Call / WhatsApp: 9219902911, 9219902912, 9219902913, 9219902914</span>
-        </div>
-        <a class="card-link" href="https://lmc.up.nic.in/helpline.aspx" target="_blank" rel="noopener">
-          LMC Helpline & Official Website <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="utilities"
-        data-search="lucknow jal kal water supply pani leakage pipe burst sewer sewerage blockage contaminated water bill waterworks">
-        <div class="card-icon">💧</div>
-        <h3>Jal Kal – Water & Sewerage</h3>
-        <p>Water supply interruption, pipeline leakage, dirty water, sewer blockage, water bill and Jal Kal service complaints in Lucknow.</p>
-        <span class="card-tag">JAL KAL · LUCKNOW</span>
-        <div class="card-extra">
-          <strong>Complaint control room</strong>
-          <span>8177054003 · 8177054010 · 8177054100</span>
-        </div>
-        <a class="card-link" href="https://jklmc.gov.in/" target="_blank" rel="noopener">
-          Jal Kal Official Portal <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="utilities"
-        data-search="lucknow electricity power cut outage transformer fuse low voltage high voltage bill correction meter smart meter new connection mvvnl madhyanchal 1912">
-        <div class="card-icon">⚡</div>
-        <h3>Electricity – MVVNL</h3>
-        <p>Power cuts, transformer faults, voltage problems, bill correction, defective or smart meter, new connection, name correction and load change.</p>
-        <span class="card-tag">ELECTRICITY · LUCKNOW</span>
-        <div class="card-extra">
-          <strong>Electricity complaint: 1912</strong>
-          <span>MVVNL toll-free: 1800-410-1912</span>
-          <span>WhatsApp: 7669003409</span>
-        </div>
-        <a class="card-link" href="https://www.mvvnl.in/en" target="_blank" rel="noopener">
-          MVVNL Consumer Services & Complaints <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="public"
-        data-search="lucknow police emergency crime theft harassment women safety cyber crime online fraud fir e fir traffic">
-        <div class="card-icon">👮</div>
-        <h3>Police, Safety & Cyber Crime</h3>
-        <p>Police-related complaints, theft, harassment, cyber fraud, online crime, e-FIR information and traffic-related issues.</p>
-        <span class="card-tag">POLICE & PUBLIC SAFETY</span>
-        <div class="card-extra">
-          <strong>Emergency police: 112</strong>
-          <span>Women helpline: 1090 · Cyber fraud helpline: 1930</span>
-        </div>
-        <a class="card-link" href="https://www.uppolice.gov.in/" target="_blank" rel="noopener">
-          UP Police Citizen Services <span>↗</span>
+        <h3>Nagar Nigam & Municipality</h3>
+        <p>Find municipal service information and the UP e-NagarSewa portal. The responsible Nagar Nigam or local body depends on your district.</p>
+        <span class="card-tag">STATEWIDE PORTAL · LOCAL MUNICIPAL BODY</span>
+        <a class="card-link" href="https://e-nagarsewaup.gov.in/" target="_blank" rel="noopener">
+          e-NagarSewa UP <span>↗</span>
         </a>
       </article>
 
       <article class="card" data-category="municipal"
-        data-search="lucknow road pothole footpath street light road damage municipal road pwd public works">
-        <div class="card-icon">🛣️</div>
-        <h3>Roads, Potholes & Streetlights</h3>
-        <p>Report potholes, damaged local roads, broken footpaths and streetlight problems. The responsible agency may be LMC, PWD or another road-owning body.</p>
-        <span class="card-tag">ROAD & CIVIC COMPLAINTS</span>
-        <div class="card-extra">
-          <strong>For municipal roads / streetlights</strong>
-          <span>Lucknow Nagar Nigam control room: 1533</span>
-        </div>
-        <a class="card-link" href="https://lmc.up.nic.in/helpline.aspx" target="_blank" rel="noopener">
-          LMC Complaint Helpline <span>↗</span>
+        data-search="lucknow nagar nigam lmc civic municipal">
+        <div class="card-icon">🏘️</div>
+        <h3>Lucknow Nagar Nigam</h3>
+        <p>Lucknow municipal services and local civic administration information.</p>
+        <span class="card-tag">LUCKNOW DISTRICT</span>
+        <a class="card-link" href="https://lmc.up.nic.in/" target="_blank" rel="noopener">
+          Official LMC Website <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="utilities"
+        data-search="water jal kal sewerage leakage supply">
+        <div class="card-icon">💧</div>
+        <h3>Water & Sewerage</h3>
+        <p>For water supply and sewer complaints, the responsible Jal Kal or local water authority depends on your city. UP Jansunwai is a statewide grievance route.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="utilities"
+        data-search="electricity power bill meter voltage powercut">
+        <div class="card-icon">⚡</div>
+        <h3>Electricity & Power</h3>
+        <p>Power cuts, electricity bills, meter problems and consumer complaints.</p>
+        <span class="card-tag">UP-WIDE ELECTRICITY UTILITY</span>
+        <a class="card-link" href="https://uppcl.org/uppcl/" target="_blank" rel="noopener">
+          UPPCL Official Portal <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="utilities"
+        data-search="madhyanchal electricity lucknow mvvnl">
+        <div class="card-icon">🔌</div>
+        <h3>Madhyanchal Electricity</h3>
+        <p>Electricity consumer services for the Madhyanchal distribution region, including Lucknow and other covered districts.</p>
+        <span class="card-tag">MADHYANCHAL REGION</span>
+        <a class="card-link" href="https://www.mvvnl.in/en" target="_blank" rel="noopener">
+          MVVNL Website <span>↗</span>
         </a>
       </article>
 
       <article class="card" data-category="public"
-        data-search="lucknow health hospital government hospital doctor medicine cmo ambulance medical complaint">
+        data-search="police safety law order complaint">
+        <div class="card-icon">👮</div>
+        <h3>Police & Public Safety</h3>
+        <p>Find government grievance channels for police and public safety-related issues.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="public"
+        data-search="road pothole pwd public works infrastructure">
+        <div class="card-icon">🛣️</div>
+        <h3>Roads & Public Works</h3>
+        <p>Road complaints may belong to Nagar Nigam, PWD, NHAI or another agency depending on the road. UP Jansunwai is a statewide grievance route.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE · ROAD AUTHORITY VARIES</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="public"
+        data-search="health hospital doctor medical">
         <div class="card-icon">🏥</div>
         <h3>Health & Government Hospitals</h3>
-        <p>Government hospital services, medicine availability, health-facility complaints and public health-related grievances in Lucknow.</p>
-        <span class="card-tag">HEALTH SERVICES</span>
-        <div class="card-extra">
-          <strong>Ambulance: 102 / 108</strong>
-          <span>For an unresolved department grievance, use Jansunwai.</span>
-        </div>
-        <a class="card-link" href="https://lucknow.nic.in/" target="_blank" rel="noopener">
-          Lucknow District Administration <span>↗</span>
+        <p>Government healthcare facilities and health department grievances.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
         </a>
       </article>
 
       <article class="card" data-category="public"
-        data-search="lucknow education school basic education bsa intermediate college DIOS scholarship government school">
+        data-search="education school college scholarship">
         <div class="card-icon">🎓</div>
-        <h3>Education & Government Schools</h3>
-        <p>Government school facilities, teacher or school-related grievances, education administration and scholarship-related complaints.</p>
-        <span class="card-tag">EDUCATION · LUCKNOW</span>
-        <div class="card-extra">
-          <strong>District-level escalation</strong>
-          <span>Submit an eligible unresolved grievance through Jansunwai.</span>
-        </div>
-        <a class="card-link" href="https://lucknow.nic.in/" target="_blank" rel="noopener">
-          Lucknow District Website <span>↗</span>
+        <h3>Education & Schools</h3>
+        <p>Government school facilities, education services and related grievances.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
         </a>
       </article>
 
       <article class="card" data-category="government"
-        data-search="lucknow revenue land records khasra khatauni lekhpal tehsil mutation bhulekh property">
+        data-search="revenue land records property tehsil">
         <div class="card-icon">📜</div>
         <h3>Revenue & Land Records</h3>
-        <p>Lucknow land records, Khasra, Khatauni, certified copies and revenue-related information. For disputes or administrative grievances, use the grievance route.</p>
-        <span class="card-tag">REVENUE · LUCKNOW</span>
-        <div class="card-extra">
-          <strong>Lucknow Bhulekh</strong>
-          <span>View land records and apply for certified copies online.</span>
-        </div>
-        <a class="card-link" href="https://lucknow.nic.in/lucknow-bhulekh/" target="_blank" rel="noopener">
-          Lucknow Bhulekh Information <span>↗</span>
+        <p>Land records, revenue department and property-related government grievances.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
         </a>
       </article>
 
       <article class="card" data-category="government"
-        data-search="lucknow ration card food supply pds fair price shop kotedar ration dealer food civil supplies">
+        data-search="ration food supply pds card">
         <div class="card-icon">🍚</div>
         <h3>Ration & Food Supply</h3>
-        <p>Ration card application or correction, ration not received, fair-price shop issues and public distribution system complaints in Lucknow.</p>
-        <span class="card-tag">FOOD & CIVIL SUPPLIES</span>
-        <div class="card-extra">
-          <strong>Food supply helpline: 1800-1800-150</strong>
-          <span>For an unresolved complaint, use the grievance portal.</span>
-        </div>
-        <a class="card-link" href="https://fcs.up.gov.in/FoodPortal.aspx" target="_blank" rel="noopener">
-          UP Food & Civil Supplies Portal <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="government"
-        data-search="lucknow women child welfare domestic violence women helpline child helpline pension social welfare">
-        <div class="card-icon">👩‍👧</div>
-        <h3>Women, Child & Social Welfare</h3>
-        <p>Women’s safety, child protection and social-welfare-related government service grievances in Lucknow.</p>
-        <span class="card-tag">WOMEN & CHILD WELFARE</span>
-        <div class="card-extra">
-          <strong>Women helpline: 1090</strong>
-          <span>Child helpline: 1098 · Emergency: 112</span>
-        </div>
-        <a class="card-link" href="https://lucknow.nic.in/help-line/" target="_blank" rel="noopener">
-          Official Lucknow Helpline Directory <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="government"
-        data-search="lucknow lda development authority property building plan map illegal construction housing scheme land use">
-        <div class="card-icon">🏗️</div>
-        <h3>Lucknow Development Authority</h3>
-        <p>LDA-related property, housing schemes, building plan approval, land-use information and development authority services.</p>
-        <span class="card-tag">LDA · LUCKNOW</span>
-        <div class="card-extra">
-          <strong>LDA helpline: 1800-1800-5000</strong>
-          <span>Office: Vipin Khand, Gomti Nagar, Lucknow.</span>
-        </div>
-        <a class="card-link" href="https://ldalucknow.in/" target="_blank" rel="noopener">
-          LDA Official Website <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="public"
-        data-search="lucknow district administration dm collector certificate domicile income caste e district public grievance">
-        <div class="card-icon">🏛️</div>
-        <h3>District Administration & Certificates</h3>
-        <p>District-level administration information, official contact directory and eligible grievances related to Lucknow government offices.</p>
-        <span class="card-tag">DISTRICT ADMINISTRATION</span>
-        <div class="card-extra">
-          <strong>DM Lucknow office</strong>
-          <span>Official district telephone directory and help numbers are available online.</span>
-        </div>
-        <a class="card-link" href="https://lucknow.nic.in/telephone_dir/" target="_blank" rel="noopener">
-          Lucknow Official Contact Directory <span>↗</span>
-        </a>
-      </article>
-
-      <article class="card" data-category="government"
-        data-search="lucknow general complaint grievance unresolved complaint department jansunwai reminder track">
-        <div class="card-icon">📋</div>
-        <h3>Other Government Complaints</h3>
-        <p>If the issue belongs to a Lucknow government department and no dedicated local channel is listed, use the Uttar Pradesh grievance portal and select the concerned department and district.</p>
-        <span class="card-tag">LUCKNOW GRIEVANCE ROUTE</span>
-        <div class="card-extra">
-          <strong>Keep your complaint reference number</strong>
-          <span>Use it to track the complaint and submit a reminder.</span>
-        </div>
+        <p>Ration card, public distribution system and food supply grievances.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
         <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
-          UP Jansunwai – Register / Track <span>↗</span>
+          UP Jansunwai <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="government"
+        data-search="women child welfare social welfare pension">
+        <div class="card-icon">👩‍👧</div>
+        <h3>Women & Child Welfare</h3>
+        <p>Social welfare and women and child development department grievances.</p>
+        <span class="card-tag">UP-WIDE GRIEVANCE ROUTE</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
+        </a>
+      </article>
+
+      <article class="card" data-category="government"
+        data-search="general government complaint grievance">
+        <div class="card-icon">🏛️</div>
+        <h3>General Government Complaints</h3>
+        <p>Find the Uttar Pradesh grievance platform for eligible government complaints.</p>
+        <span class="card-tag">STATEWIDE PORTAL</span>
+        <a class="card-link" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">
+          UP Jansunwai <span>↗</span>
         </a>
       </article>
 
@@ -889,7 +809,12 @@ footer a:hover { color: white; }
     <div class="notice">
       <h3>⚠ Important information</h3>
       <p>
-        JanSahayak is an independent information directory, not a government website. This version covers Lucknow district only. Some official services are provided through Uttar Pradesh-wide portals; when using them, select Lucknow and the correct department. Road ownership and department jurisdiction can vary by location. Verify the correct authority before submitting a complaint. JanSahayak does not collect complaint details or personal information.
+        JanSahayak is an independent citizen information directory, not a government website.
+        The directory covers Uttar Pradesh. A statewide grievance portal may accept complaints
+        from across UP, but the department responsible for fixing a local issue can differ by
+        district, city, road ownership or electricity distribution area. Check the jurisdiction
+        shown on each card and confirm the correct authority before submitting a complaint.
+        JanSahayak does not collect complaint details or personal information.
       </p>
     </div>
 
@@ -900,10 +825,12 @@ footer a:hover { color: white; }
   <div class="container">
     <div class="featured">
       <div>
-        <span class="card-tag">GRIEVANCE ESCALATION FOR LUCKNOW</span>
-        <h2>UP Jansunwai – Samadhan</h2>
+        <span class="card-tag">FEATURED OFFICIAL PORTAL</span>
+        <h2>UP Jansunwai - Samadhan</h2>
         <p>
-          This is the Uttar Pradesh Government grievance portal. Lucknow residents can select Lucknow as the district, choose the concerned department, register an eligible grievance, track its status and send reminders.
+          Uttar Pradesh Government's integrated grievance platform.
+          Citizens can register eligible grievances, track their
+          status, send reminders and provide feedback.
         </p>
         <a class="primary-btn"
           href="https://jansunwai.up.nic.in/"
@@ -927,7 +854,7 @@ footer a:hover { color: white; }
     <div class="section-heading">
       <small>SIMPLE PROCESS</small>
       <h2>How JanSahayak Works</h2>
-      <p>Find the relevant Lucknow department, open its official channel and keep your complaint reference number.</p>
+      <p>Find the correct complaint channel in four simple steps.</p>
     </div>
 
     <div class="steps">
@@ -970,8 +897,8 @@ footer a:hover { color: white; }
           <div>Jan<span>Sahayak</span></div>
         </a>
         <p style="margin-top:16px;max-width:360px">
-          Helping Lucknow citizens find the right local department
-          and official complaint channel.
+          Helping citizens across Uttar Pradesh find the right government department,
+          official complaint route and responsible local authority.
         </p>
       </div>
 
@@ -986,20 +913,19 @@ footer a:hover { color: white; }
       </div>
 
       <div>
-        <h3>Lucknow Official Links</h3>
+        <h3>Official Websites</h3>
         <div class="footer-links">
-          <a href="https://lmc.up.nic.in/helpline.aspx" target="_blank" rel="noopener">Lucknow Nagar Nigam</a>
-          <a href="https://jklmc.gov.in/" target="_blank" rel="noopener">Jal Kal Lucknow</a>
-          <a href="https://www.mvvnl.in/en" target="_blank" rel="noopener">MVVNL Electricity</a>
-          <a href="https://lucknow.nic.in/" target="_blank" rel="noopener">Lucknow District Website</a>
-          <a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP Jansunwai</a>
+          <a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">Jansunwai</a>
+          <a href="https://e-nagarsewaup.gov.in/" target="_blank" rel="noopener">e-NagarSewa</a>
+          <a href="https://uppcl.org/uppcl/" target="_blank" rel="noopener">UPPCL</a>
+          <a href="https://lmc.up.nic.in/" target="_blank" rel="noopener">Lucknow Nagar Nigam</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span>© 2026 JanSahayak. Independent information directory.</span>
-      <span>Lucknow, Uttar Pradesh</span>
+      <span>Uttar Pradesh, India</span>
     </div>
 
   </div>
