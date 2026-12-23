@@ -1,11 +1,200 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Jan Sahayak</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155eef">
+<title>JanSahayak — Find the Right Government Help</title>
+<style>
+:root{--blue:#155eef;--navy:#142b4a;--ink:#18283f;--muted:#65758b;--bg:#f5f8fc;--line:#e6ebf2;--white:#fff;--green:#16845b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.topbar{background:#102746;color:#e7efff;font-size:12px;padding:8px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav{height:76px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.6px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px}
+.brand span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:27px;color:#4b5c72;font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:#fff!important;padding:11px 17px;border-radius:9px}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px}
+.hero{background:linear-gradient(120deg,#102c59 0%,#155eef 100%);color:white;padding:72px 0 68px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border:65px solid #ffffff12;border-radius:50%;right:-110px;top:-190px}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff38;background:#ffffff14;padding:7px 12px;border-radius:99px;font-size:11px;letter-spacing:1px;font-weight:750}
+.hero h1{font-size:clamp(36px,5.3vw,58px);line-height:1.12;letter-spacing:-1.8px;margin:20px 0 16px}
+.hero h1 em{font-style:normal;color:#bcd4ff}
+.hero p{max-width:650px;color:#e0eaff;font-size:16px;line-height:1.75}
+.search-wrap{margin-top:28px;max-width:690px;background:#fff;padding:8px;border-radius:13px;display:flex;box-shadow:0 14px 38px #061c4530}
+.search-icon{width:45px;display:grid;place-items:center;color:#73839a;font-size:20px}
+.search-wrap input{flex:1;min-width:0;border:0;outline:0;color:var(--ink);padding:12px 5px;font-size:14px}
+.search-wrap button{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:0 23px;font-weight:700;cursor:pointer}
+.search-hint{font-size:12px;color:#dce8ff;margin-top:11px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-1px;padding:25px 0 8px}
+.quick-card{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;transition:.2s}
+.quick-card:hover{transform:translateY(-3px);border-color:#b9cdfb;box-shadow:0 8px 22px #17365b0b}
+.qicon,.dept-icon{width:44px;height:44px;flex:0 0 auto;border-radius:12px;background:#edf3ff;display:grid;place-items:center;font-size:22px}
+.quick-card strong{display:block;font-size:13px}
+.quick-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.section{padding:54px 0}
+.section-head{margin-bottom:25px}
+.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px}
+.section-head h2{font-size:30px;letter-spacing:-.7px;margin:7px 0}
+.section-head p{color:var(--muted);font-size:14px;max-width:680px}
+.directory-tools{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:#fff;color:#53647a;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:650;cursor:pointer}
+.filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;display:flex;flex-direction:column;min-height:245px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#c3d3f6;box-shadow:0 12px 28px #17365b0c}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dept-icon{width:49px;height:49px;font-size:24px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.45px;color:#315fbd;background:#edf3ff;padding:5px 8px;border-radius:6px}
+.card h3{font-size:16px;margin:16px 0 7px}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:17px}
+.card-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-bottom span{font-size:11px;color:#728096}
+.card-bottom a{font-size:12px;color:var(--blue);font-weight:750}
+.empty{display:none;background:#fff;border:1px solid var(--line);padding:30px;text-align:center;border-radius:13px;color:var(--muted)}
+.help-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;align-items:center}
+.help-panel h2{font-size:25px;letter-spacing:-.5px;margin:8px 0}
+.help-panel p{color:var(--muted);font-size:13px;line-height:1.75;margin-bottom:17px}
+.primary{display:inline-block;background:var(--blue);color:#fff;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:750}
+.help-list{display:grid;gap:10px}
+.help-row{background:#f5f8ff;border-radius:10px;padding:13px 15px;display:flex;gap:11px;align-items:center;font-size:12px;font-weight:650}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}
+.step{font-size:22px;color:var(--blue);font-weight:850;margin-bottom:11px}
+.how-card h3{font-size:13px;margin-bottom:7px}
+.how-card p{font-size:12px;color:var(--muted);line-height:1.65}
+.notice{margin-top:23px;border:1px solid #f0dfb4;background:#fffaf0;border-radius:11px;padding:17px 19px}
+.notice strong{font-size:12px;color:#805b17;display:block;margin-bottom:4px}
+.notice p{font-size:11.5px;color:#77633c;line-height:1.7}
+footer{background:#102746;color:#fff;padding:40px 0 20px;margin-top:35px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding-bottom:27px}
+footer .brand{margin-bottom:13px}
+footer p,footer a{font-size:12px;color:#c0cee1;line-height:1.9}
+footer h4{font-size:13px;margin-bottom:10px}
+.footer-links{display:grid;gap:5px}
+.footer-bottom{border-top:1px solid #ffffff24;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#aabbd2;font-size:10px}
+@media(max-width:850px){.quick{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.how-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:15px}.help-panel{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar .container{justify-content:center}.nav{height:65px}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:white;padding:17px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.menu-btn{display:block}.hero{padding:53px 0}.hero p{font-size:14px}.search-wrap button{padding:0 14px}.quick{gap:9px;padding-top:16px}.quick-card{padding:12px;gap:9px}.qicon{width:36px;height:36px;font-size:18px}.quick-card strong{font-size:11px}.quick-card small{font-size:10px}.section{padding:40px 0}.section-head h2{font-size:25px}.grid{grid-template-columns:1fr}.card{min-height:220px}.how-grid{gap:9px}.how-card{padding:15px}.help-panel{padding:21px}.footer-grid{grid-template-columns:1fr;gap:20px}}
+</style>
 </head>
- <body>
-  <h1>Jan Sahayak</h1>
- <p>UP / Lucknow complaint portal directory.</p>
+<body>
+<div class="topbar"><div class="container"><span>Uttar Pradesh Citizen Service Directory</span><span>Independent public information platform · Free to use</span></div></div>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#"><span class="brand-mark">🏛</span>Jan<span>Sahayak</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#">Home</a><a href="#departments">Departments</a><a href="#how">How it works</a><a href="#about">About</a><a class="nav-cta" href="#departments">Find a service</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container"><div class="hero-content">
+    <span class="eyebrow">✦ YOUR GUIDE TO GOVERNMENT SERVICES</span>
+    <h1>Find the right help.<br><em>Without the confusion.</em></h1>
+    <p>One simple place to discover where to raise a complaint, which department handles it, and how to reach the official government portal in Uttar Pradesh.</p>
+    <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Try “electricity”, “water”, “road”..." aria-label="Search departments"><button id="searchBtn">Search</button></div>
+    <div class="search-hint">Search by department or problem — for example, garbage collection or power cut.</div>
+  </div></div>
+</section>
+<div class="container">
+  <section class="quick" aria-label="Popular departments">
+    <a class="quick-card" href="#departments" data-quick="Nagar Nigam"><span class="qicon">🏙️</span><span><strong>Nagar Nigam</strong><small>City & civic services</small></span></a>
+    <a class="quick-card" href="#departments" data-quick="Water"><span class="qicon">💧</span><span><strong>Water services</strong><small>Water & drainage</small></span></a>
+    <a class="quick-card" href="#departments" data-quick="Electricity"><span class="qicon">⚡</span><span><strong>Electricity</strong><small>Power & billing</small></span></a>
+    <a class="quick-card" href="#departments" data-quick="Jansunwai"><span class="qicon">📋</span><span><strong>General grievance</strong><small>State government</small></span></a>
+  </section>
+  <section class="section" id="departments">
+    <div class="section-head"><span class="kicker">DEPARTMENT DIRECTORY</span><h2>What do you need help with?</h2><p>Choose a department to find its relevant official website and complaint information.</p></div>
+    <div class="directory-tools"><div class="filters">
+      <button class="filter active" data-filter="all">All departments</button><button class="filter" data-filter="civic">City & civic</button><button class="filter" data-filter="utilities">Utilities</button><button class="filter" data-filter="public">Public services</button><button class="filter" data-filter="state">State services</button>
+    </div><span class="count" id="resultCount">12 departments</span></div>
+    <div class="grid" id="departmentGrid">
+      <article class="card" data-category="civic" data-search="nagar nigam municipality garbage kachra sanitation street light road drainage sewer lmc lucknow"><div class="card-top"><span class="dept-icon">🏙️</span><span class="tag">CITY & CIVIC</span></div><h3>Nagar Nigam & Municipality</h3><p>Garbage collection, sanitation, street lights, damaged local roads and other municipal services.</p><div class="card-bottom"><span>Municipal services</span><a href="https://e-nagarsewaup.gov.in/" target="_blank" rel="noopener">Official portal ↗</a></div></article>
+      <article class="card" data-category="civic" data-search="lucknow nagar nigam lmc municipal local civic"><div class="card-top"><span class="dept-icon">🏘️</span><span class="tag">LUCKNOW</span></div><h3>Lucknow Nagar Nigam</h3><p>Find Lucknow municipal information and local civic service resources.</p><div class="card-bottom"><span>Lucknow city</span><a href="https://lmc.up.nic.in/" target="_blank" rel="noopener">Official website ↗</a></div></article>
+      <article class="card" data-category="utilities" data-search="water supply jal sewerage drainage pipeline leakage water bill"><div class="card-top"><span class="dept-icon">💧</span><span class="tag">UTILITIES</span></div><h3>Water & Sewerage</h3><p>Water supply, pipeline leakage, sewerage and related municipal service issues.</p><div class="card-bottom"><span>Water services</span><a href="https://e-nagarsewaup.gov.in/" target="_blank" rel="noopener">Find services ↗</a></div></article>
+      <article class="card" data-category="utilities" data-search="electricity power cut bijli bill meter voltage connection uppcl"><div class="card-top"><span class="dept-icon">⚡</span><span class="tag">UTILITIES</span></div><h3>Electricity & Power</h3><p>Power cuts, billing, meter issues, voltage complaints and new connections.</p><div class="card-bottom"><span>Power services</span><a href="https://uppcl.org/uppcl/" target="_blank" rel="noopener">UPPCL website ↗</a></div></article>
+      <article class="card" data-category="utilities" data-search="madhyanchal mvvnl electricity lucknow distribution"><div class="card-top"><span class="dept-icon">🔌</span><span class="tag">LUCKNOW REGION</span></div><h3>Madhyanchal Electricity</h3><p>Electricity distribution information for the Madhyanchal region.</p><div class="card-bottom"><span>Distribution utility</span><a href="https://www.mvvnl.in/en" target="_blank" rel="noopener">MVVNL website ↗</a></div></article>
+      <article class="card" data-category="public" data-search="police safety law order public grievance complaint"><div class="card-top"><span class="dept-icon">👮</span><span class="tag">PUBLIC SERVICES</span></div><h3>Police & Public Safety</h3><p>Find government grievance channels for non-emergency public safety concerns.</p><div class="card-bottom"><span>Public safety</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+      <article class="card" data-category="public" data-search="road pothole pwd public works highway infrastructure"><div class="card-top"><span class="dept-icon">🛣️</span><span class="tag">PUBLIC SERVICES</span></div><h3>Roads & Public Works</h3><p>Damaged roads, potholes and public infrastructure maintenance grievances.</p><div class="card-bottom"><span>Infrastructure</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+      <article class="card" data-category="public" data-search="health hospital doctor government medical healthcare"><div class="card-top"><span class="dept-icon">🏥</span><span class="tag">PUBLIC SERVICES</span></div><h3>Health & Hospitals</h3><p>Government hospital services and public healthcare department grievances.</p><div class="card-bottom"><span>Health services</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+      <article class="card" data-category="public" data-search="education school college teacher scholarship education"><div class="card-top"><span class="dept-icon">🎓</span><span class="tag">PUBLIC SERVICES</span></div><h3>Education & Schools</h3><p>Government school facilities, education services and department grievances.</p><div class="card-bottom"><span>Education</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+      <article class="card" data-category="state" data-search="revenue land records property tehsil khatauni bhulekh"><div class="card-top"><span class="dept-icon">📜</span><span class="tag">STATE SERVICES</span></div><h3>Revenue & Land Records</h3><p>Land records, revenue services and related government grievances.</p><div class="card-bottom"><span>Revenue department</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+      <article class="card" data-category="state" data-search="ration food supply card pds food civil supplies"><div class="card-top"><span class="dept-icon">🍚</span><span class="tag">STATE SERVICES</span></div><h3>Ration & Food Supply</h3><p>Ration card, public distribution and food supply-related issues.</p><div class="card-bottom"><span>Food & civil supplies</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+      <article class="card" data-category="state" data-search="women child welfare social welfare pension government schemes"><div class="card-top"><span class="dept-icon">🤝</span><span class="tag">STATE SERVICES</span></div><h3>Welfare & Social Services</h3><p>Government welfare services and social department-related grievances.</p><div class="card-bottom"><span>Social welfare</span><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP grievance portal ↗</a></div></article>
+    </div>
+    <div class="empty" id="emptyState">No matching department found. Try another word or choose “All departments”.</div>
+    <div class="notice"><strong>Important — please read</strong><p>JanSahayak is an independent information directory and is not a government website. Links and department routing should be checked before filing. Some categories currently point to the general UP Jansunwai portal; department-specific complaint channels will be added after verification. Do not share personal or sensitive information on JanSahayak.</p></div>
+  </section>
+  <section class="section" id="about">
+    <div class="help-panel">
+      <div><span class="kicker">ONE PLACE TO GET STARTED</span><h2>Not sure where to complain?</h2><p>Uttar Pradesh Jansunwai is the state government's integrated public grievance platform. Use the official website to register a grievance, track its status and access available follow-up options.</p><a class="primary" href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">Visit UP Jansunwai ↗</a></div>
+      <div class="help-list"><div class="help-row">📝 <span>Register a public grievance</span></div><div class="help-row">🔎 <span>Track complaint status</span></div><div class="help-row">🔔 <span>Check follow-up options</span></div><div class="help-row">📌 <span>Keep your reference number safe</span></div></div>
+    </div>
+  </section>
+  <section class="section" id="how">
+    <div class="section-head"><span class="kicker">SIMPLE AND CLEAR</span><h2>How JanSahayak works</h2><p>We help you find the right route. Your complaint is submitted on the official government website.</p></div>
+    <div class="how-grid">
+      <div class="how-card"><div class="step">01</div><h3>Choose your issue</h3><p>Select the department related to your problem.</p></div>
+      <div class="how-card"><div class="step">02</div><h3>Open the official portal</h3><p>Use the government link listed for that service.</p></div>
+      <div class="how-card"><div class="step">03</div><h3>Follow its instructions</h3><p>Check the required details and documents on the official portal.</p></div>
+      <div class="how-card"><div class="step">04</div><h3>Track your grievance</h3><p>Save your acknowledgement or reference number for follow-up.</p></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="container">
+  <div class="footer-grid">
+    <div><a class="brand" href="#"><span class="brand-mark">🏛</span>Jan<span>Sahayak</span></a><p>A simple directory helping citizens discover the right government department and official service portal in Uttar Pradesh.</p></div>
+    <div><h4>Explore</h4><div class="footer-links"><a href="#departments">Departments</a><a href="#how">How it works</a><a href="#about">About JanSahayak</a></div></div>
+    <div><h4>Official websites</h4><div class="footer-links"><a href="https://jansunwai.up.nic.in/" target="_blank" rel="noopener">UP Jansunwai</a><a href="https://e-nagarsewaup.gov.in/" target="_blank" rel="noopener">e-NagarSewa</a><a href="https://uppcl.org/uppcl/" target="_blank" rel="noopener">UPPCL</a></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 JanSahayak · Independent citizen information directory</span><span>Uttar Pradesh, India</span></div>
+</div></footer>
+<script>
+const input=document.getElementById('searchInput');
+const cards=[...document.querySelectorAll('.card')];
+const filters=[...document.querySelectorAll('.filter')];
+const empty=document.getElementById('emptyState');
+const count=document.getElementById('resultCount');
+let category='all';
+function update(){
+  const q=input.value.trim().toLowerCase();
+  let shown=0;
+  cards.forEach(card=>{
+    const matchText=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);
+    const matchCategory=category==='all'||card.dataset.category===category;
+    const visible=matchText&&matchCategory;
+    card.style.display=visible?'flex':'none';
+    if(visible)shown++;
+  });
+  empty.style.display=shown?'none':'block';
+  count.textContent=shown+' department'+(shown===1?'':'s');
+}
+input.addEventListener('input',update);
+document.getElementById('searchBtn').addEventListener('click',()=>{update();document.getElementById('departments').scrollIntoView({behavior:'smooth'});});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){update();document.getElementById('departments').scrollIntoView({behavior:'smooth'});}});
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');category=btn.dataset.filter;update();
+}));
+document.querySelectorAll('[data-quick]').forEach(link=>link.addEventListener('click',()=>{
+  input.value=link.dataset.quick;category='all';filters.forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));update();
+}));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+</script>
 </body>
 </html>
